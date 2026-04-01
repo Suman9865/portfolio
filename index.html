@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suman Kumar | AI Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8faff; color: #1a1a2e; }
+
+  nav { position: fixed; top: 0; width: 100%; background: #fff; border-bottom: 1px solid #e0e8ff; z-index: 100; padding: 14px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-size: 18px; font-weight: 700; color: #1e4fd8; }
+  .nav-links a { margin-left: 20px; text-decoration: none; color: #334155; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #1e4fd8; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #eef2ff 0%, #f8faff 60%, #dbeafe 100%); padding: 100px 20px 60px; }
+  .hero-tag { display: inline-block; background: #dbeafe; color: #1e4fd8; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; letter-spacing: 1px; }
+  .hero h1 { font-size: 52px; font-weight: 800; color: #0f172a; line-height: 1.1; margin-bottom: 12px; }
+  .hero h1 span { color: #1e4fd8; }
+  .hero p { font-size: 17px; color: #475569; max-width: 600px; margin: 0 auto 30px; line-height: 1.7; }
+  .btn { display: inline-block; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; margin: 6px; }
+  .btn-primary { background: #1e4fd8; color: #fff; }
+  .btn-primary:hover { background: #1a3fb5; }
+  .btn-outline { border: 2px solid #1e4fd8; color: #1e4fd8; }
+  .btn-outline:hover { background: #1e4fd8; color: #fff; }
+
+  section { padding: 70px 20px; max-width: 960px; margin: 0 auto; }
+  .section-title { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+  .section-line { width: 48px; height: 4px; background: #1e4fd8; border-radius: 2px; margin-bottom: 36px; }
+
+  .about-box { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 32px; line-height: 1.8; color: #334155; font-size: 15px; }
+
+  .exp-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 4px; }
+  .exp-company { font-size: 17px; font-weight: 700; color: #1e4fd8; }
+  .exp-role { font-size: 14px; color: #64748b; margin-bottom: 14px; }
+  .exp-date { font-size: 13px; color: #94a3b8; background: #f1f5f9; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .exp-card ul { padding-left: 18px; }
+  .exp-card ul li { font-size: 14px; color: #334155; line-height: 1.75; margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .badge-current { background: #dcfce7; color: #16a34a; }
+  .badge-intern { background: #fef9c3; color: #a16207; }
+
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 26px; }
+  .project-name { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .project-tag { background: #eef2ff; color: #3730a3; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+  .project-card ul { padding-left: 16px; }
+  .project-card ul li { font-size: 13.5px; color: #334155; line-height: 1.7; margin-bottom: 3px; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .skill-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 20px; }
+  .skill-label { font-size: 12px; font-weight: 700; color: #1e4fd8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { background: #eef2ff; color: #3730a3; font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .cert-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 20px; text-align: center; }
+  .cert-icon { font-size: 28px; margin-bottom: 10px; }
+  .cert-name { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+  .cert-org { font-size: 12px; color: #64748b; }
+
+  .edu-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .edu-degree { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+  .edu-college { font-size: 14px; color: #475569; margin-bottom: 6px; }
+  .edu-cgpa { display: inline-block; background: #dbeafe; color: #1e4fd8; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+  .edu-date { font-size: 13px; color: #94a3b8; background: #f1f5f9; padding: 3px 10px; border-radius: 20px; }
+
+  .contact-box { background: #1e4fd8; border-radius: 16px; padding: 48px; text-align: center; color: #fff; }
+  .contact-box h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .contact-box p { font-size: 15px; opacity: 0.85; margin-bottom: 28px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link { display: inline-block; background: #fff; color: #1e4fd8; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: opacity 0.2s; }
+  .contact-link:hover { opacity: 0.85; }
+
+  footer { text-align: center; padding: 24px; font-size: 13px; color: #94a3b8; border-top: 1px solid #e0e8ff; }
+
+  @media(max-width: 640px) {
+    .hero h1 { font-size: 34px; }
+    .projects-grid, .skills-grid, .cert-grid { grid-template-columns: 1fr; }
+    nav { padding: 12px 20px; }
+    .nav-links a { margin-left: 10px; font-size: 12px; }
+    .edu-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Suman Kumar</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">Open to Work</div>
+    <h1>Hi, I'm <span>Suman Kumar</span></h1>
+    <p>AI Engineer building production grade IVR, Chatbot, and Agentic AI systems. Experienced in RAG pipelines, LLM prompt engineering, MCP, and deploying AI into scalable workflows.</p>
+    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+    <a href="https://github.com/suman9865" target="_blank" class="btn btn-outline">GitHub</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-title">About Me</div>
+  <div class="section-line"></div>
+  <div class="about-box">
+    I am an AI Engineer specializing in Agentic AI, Conversational AI, and LLM powered systems. Currently at SoundHound AI, I design and deploy intelligent virtual agents, IVR systems, and chatbots that automate complex workflows and enhance user experiences.<br><br>
+    My expertise spans RAG pipelines, prompt engineering, MCP integrations, NLU, and enterprise platform integrations including Salesforce, Slack, Google Dialogflow, and AWS Lex. I work directly with clients to gather requirements, design conversational flows, and deliver end to end AI solutions at scale.<br><br>
+    Passionate about exploring the frontiers of Agentic AI and building intelligent systems that make a real world impact.
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-title">Experience</div>
+  <div class="section-line"></div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">SoundHound AI <span class="badge badge-current">Current</span></div>
+        <div class="exp-role">Cognitive Engineer &mdash; Bengaluru, India</div>
+      </div>
+      <div class="exp-date">Feb 2025 &ndash; Present</div>
+    </div>
+    <ul>
+      <li>Built and deployed production grade IVR and Chatbot systems using LLMs, NLU, and conversational AI workflows across multiple enterprise platforms.</li>
+      <li>Developed RAG based knowledge pipelines using vector databases to improve response accuracy and contextual relevance.</li>
+      <li>Engineered and optimized prompts for intent handling, reducing conversation failure cases and improving user experience.</li>
+      <li>Implemented Agentic AI workflows to automate multi step user interactions including Salesforce and Slack integrations.</li>
+      <li>Worked directly with clients to gather requirements, design conversational flows, and deliver virtual agent solutions end to end.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">AICTE <span class="badge badge-intern">Internship</span></div>
+        <div class="exp-role">AI Intern &mdash; Bengaluru, India</div>
+      </div>
+      <div class="exp-date">Jan 2025 &ndash; Feb 2025</div>
+    </div>
+    <ul>
+      <li>Built an AI powered Health Assistant using NLP and predictive modeling to analyze symptoms and improve healthcare decision making.</li>
+      <li>Implemented machine learning models using Scikit learn and TensorFlow for health data analysis and prediction.</li>
+      <li>Developed an interactive interface using Streamlit, making the solution accessible and user friendly.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Persistent Systems <span class="badge badge-intern">Internship</span></div>
+        <div class="exp-role">Software Development Intern &mdash; Bhopal, India</div>
+      </div>
+      <div class="exp-date">Jun 2023 &ndash; Aug 2023</div>
+    </div>
+    <ul>
+      <li>Gained hands on experience in Java, Linux, and MySQL through real world software development projects.</li>
+      <li>Collaborated with a development team following industry standard workflows and best practices.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title">Projects</div>
+  <div class="section-line"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-name">Hotel Booking Assistant</div>
+      <div class="project-tags">
+        <span class="project-tag">Agentic AI</span>
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">LLM</span>
+        <span class="project-tag">Python</span>
+      </div>
+      <ul>
+        <li>Built an end to end hotel booking assistant using Agentic AI, LLM orchestration, and LangChain.</li>
+        <li>Enabled hotel search by dates, location, group size, and budget with dynamic price optimization.</li>
+        <li>Orchestrated autonomous workflows for availability checks, booking confirmation, and payment handling.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">Buy &amp; Sell Marketplace Assistant</div>
+      <div class="project-tags">
+        <span class="project-tag">Conversational AI</span>
+        <span class="project-tag">NLU</span>
+        <span class="project-tag">Intent Classification</span>
+        <span class="project-tag">Python</span>
+      </div>
+      <ul>
+        <li>Developed a dialogue driven assistant for a second hand marketplace using intent classification.</li>
+        <li>Designed conversational flows for product listing, search, negotiation, and user queries.</li>
+        <li>Implemented multi turn context tracking across buy, sell, and browse journeys.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">AI Health Assistant</div>
+      <div class="project-tags">
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">TensorFlow</span>
+        <span class="project-tag">Scikit learn</span>
+        <span class="project-tag">Streamlit</span>
+      </div>
+      <ul>
+        <li>Built an AI powered Health Assistant using NLP and predictive modeling for symptom analysis.</li>
+        <li>Implemented ML models using TensorFlow and Scikit learn for health data prediction.</li>
+        <li>Developed an interactive Streamlit interface for accessible healthcare decision support.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">MCP Powered AI Agent Dashboard</div>
+      <div class="project-tags">
+        <span class="project-tag">MCP</span>
+        <span class="project-tag">Agentic AI</span>
+        <span class="project-tag">RAG</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">ChromaDB</span>
+      </div>
+      <ul>
+        <li>Built a full stack AI agent dashboard using Model Context Protocol (MCP) to connect LLMs with external tools and data sources.</li>
+        <li>Integrated RAG pipeline using ChromaDB and LangChain for context aware document retrieval and Q&A.</li>
+        <li>Developed a React frontend with real time agent interaction, tool usage visibility, and conversation history.</li>
+        <li>Exposed agent capabilities via FastAPI backend with REST APIs, supporting Slack and Salesforce integrations.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-title">Technical Skills</div>
+  <div class="section-line"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-label">AI & NLP</div>
+      <div class="tags">
+        <span class="tag">Agentic AI</span><span class="tag">RAG</span><span class="tag">LLM Orchestration</span><span class="tag">Prompt Engineering</span><span class="tag">MCP</span><span class="tag">NLU</span><span class="tag">STT</span><span class="tag">IVR</span><span class="tag">Conversational AI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">Frameworks</div>
+      <div class="tags">
+        <span class="tag">LangChain</span><span class="tag">Dialogflow</span><span class="tag">AWS Lex</span><span class="tag">Amelia</span><span class="tag">Hugging Face</span><span class="tag">TensorFlow</span><span class="tag">Scikit learn</span><span class="tag">Streamlit</span><span class="tag">FastAPI</span><span class="tag">React</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">Programming</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Groovy</span><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Java</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">Databases & Tools</div>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">ChromaDB</span><span class="tag">Git</span><span class="tag">Postman</span><span class="tag">Jira</span><span class="tag">Linux</span><span class="tag">Salesforce</span><span class="tag">Slack</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-title">Education</div>
+  <div class="section-line"></div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor of Technology in Computer Science</div>
+      <div class="edu-college">Lakshmi Narain College of Technology, Bhopal</div>
+      <span class="edu-cgpa">CGPA: 8.9 / 10</span>
+    </div>
+    <div class="edu-date">2020 &ndash; 2024</div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-title">Certifications</div>
+  <div class="section-line"></div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-name">Artificial Intelligence Foundation</div>
+      <div class="cert-org">Wipro FutureSkills</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div class="cert-name">Java Full Stack Development</div>
+      <div class="cert-org">Wipro TalentNext</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">Azure Essentials Masterclass</div>
+      <div class="cert-org">EY</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🧠</div>
+      <div class="cert-name">AI Classroom Series</div>
+      <div class="cert-org">Microsoft</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔐</div>
+      <div class="cert-name">Introduction to Cybersecurity</div>
+      <div class="cert-org">Cisco</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h3>Let's Connect</h3>
+    <p>Open to new opportunities in Conversational AI and Agentic AI.</p>
+    <div class="contact-links">
+      <a href="mailto:sumankumar986531@gmail.com" class="contact-link">Email Me</a>
+      <a href="https://linkedin.com/in/sumankumar9865" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/suman9865" target="_blank" class="contact-link">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Suman Kumar. Built with passion for AI.
+</footer>
+
+</body>
+</html>
