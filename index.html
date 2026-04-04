@@ -42,7 +42,13 @@
   .badge-intern { background: #fef9c3; color: #a16207; }
 
   .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .project-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 26px; }
+  .project-card { background: #fff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; }
+  .project-links { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .project-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: all 0.2s; }
+  .link-github { background: #f1f5f9; color: #334155; border: 1px solid #e0e8ff; }
+  .link-github:hover { background: #e2e8f0; }
+  .link-live { background: #1e4fd8; color: #fff; }
+  .link-live:hover { background: #1a3fb5; }
   .project-name { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
   .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .project-tag { background: #eef2ff; color: #3730a3; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
@@ -188,6 +194,11 @@
         <li>Enabled hotel search by dates, location, group size, and budget with dynamic price optimization.</li>
         <li>Orchestrated autonomous workflows for availability checks, booking confirmation, and payment handling.</li>
       </ul>
+      <div class="project-links">
+        <a href="https://github.com/suman9865/AI-Health-Assistant" target="_blank" class="project-link link-github">⭐ GitHub</a>
+        <a href="https://ai-symptom-checker.streamlit.app" target="_blank" class="project-link link-live">🚀 Live Demo</a>
+      </div>
+
     </div>
 
     <div class="project-card">
@@ -203,6 +214,10 @@
         <li>Designed conversational flows for product listing, search, negotiation, and user queries.</li>
         <li>Implemented multi turn context tracking across buy, sell, and browse journeys.</li>
       </ul>
+      <div class="project-links">
+        <a href="https://github.com/suman9865/AI-Health-Assistant" target="_blank" class="project-link link-github">⭐ GitHub</a>
+        <a href="https://ai-symptom-checker.streamlit.app" target="_blank" class="project-link link-live">🚀 Live Demo</a>
+      </div>
     </div>
 
     <div class="project-card">
@@ -218,6 +233,10 @@
         <li>Implemented ML models using TensorFlow and Scikit learn for health data prediction.</li>
         <li>Developed an interactive Streamlit interface for accessible healthcare decision support.</li>
       </ul>
+      <div class="project-links">
+        <a href="https://github.com/suman9865/AI-Health-Assistant" target="_blank" class="project-link link-github">⭐ GitHub</a>
+        <a href="https://ai-symptom-checker.streamlit.app" target="_blank" class="project-link link-live">🚀 Live Demo</a>
+      </div>
     </div>
 
     <div class="project-card">
@@ -236,6 +255,10 @@
         <li>Developed a React frontend with real time agent interaction, tool usage visibility, and conversation history.</li>
         <li>Exposed agent capabilities via FastAPI backend with REST APIs, supporting Slack and Salesforce integrations.</li>
       </ul>
+      <div class="project-links">
+        <a href="https://github.com/suman9865/AI-Health-Assistant" target="_blank" class="project-link link-github">⭐ GitHub</a>
+        <a href="https://ai-symptom-checker.streamlit.app" target="_blank" class="project-link link-live">🚀 Live Demo</a>
+      </div>
     </div>
 
   </div>
